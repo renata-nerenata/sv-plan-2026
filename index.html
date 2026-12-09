@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сверхдоходы вдвоём</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm, a study plan for two friends
+   IDEA an atelier proof sheet: a printed course calendar with call scripts and tear-off blanks
+   PICTURE the season as a true-scale timeline, 9 calls, the Christmas gap, today marked
+   COLOUR Atelier paper and ink, vermilion only for today and state, jade for done
+   TYPE Instrument Serif for display, DM Sans body, JetBrains Mono for dates and blanks
+   LAYOUT title and timeline, then the next call's full script, storage, weeks, blanks, sources; one column on phones */
+:root{color-scheme:light dark;
+--paper:light-dark(#f3ede2,#1d1915);--paper-soft:light-dark(#f7f2e8,#24201b);--paper-deep:light-dark(#ebe3d4,#2e2922);--canvas:light-dark(#fbfaf6,#191612);
+--ink:light-dark(#1c1814,#f1eadc);--ink-soft:light-dark(#6b5f51,#bfb3a1);--ink-fade:light-dark(#a89f8e,#7d7365);
+--line:light-dark(rgba(28,24,20,.10),rgba(241,234,220,.12));--line-strong:light-dark(rgba(28,24,20,.20),rgba(241,234,220,.24));
+--ver:#d94f30;--glow:rgba(217,79,48,.16);--jade:#5a8c5a;--amber:#c9a04e;
+--fd:'Instrument Serif','Times New Roman',Georgia,serif;--fb:'DM Sans',system-ui,-apple-system,sans-serif;--fm:'JetBrains Mono',ui-monospace,Menlo,monospace;
+--elev:0 1px 0 rgba(0,0,0,.03),0 2px 4px rgba(40,30,20,.04),0 12px 28px rgba(40,30,20,.10)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--fb);letter-spacing:-.005em;overflow-x:clip;
+background-image:radial-gradient(ellipse at 20% 0%,light-dark(rgba(255,251,240,.9),rgba(60,50,40,.35)),transparent 60%),radial-gradient(ellipse at 90% 30%,rgba(217,79,48,.05),transparent 55%);background-attachment:fixed}
+.grain{pointer-events:none;position:fixed;inset:0;z-index:100;opacity:.45;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(36px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+h1{font:400 clamp(40px,6vw,60px)/1.05 var(--fd);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font:400 clamp(28px,3.4vw,38px)/1.1 var(--fd);letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h3{font:italic 400 24px/1.15 var(--fd);margin:0}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:17px;color:var(--ink-soft);max-width:66ch}
+.mast{position:relative}
+.mast::after{content:'';position:absolute;left:max(36px,env(safe-area-inset-left,0px));bottom:-1px;width:40px;height:1px;background:var(--ver)}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;padding-top:14px}
+.nav a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line-strong);padding:10px 0 2px}
+.nav a:hover{color:var(--ink);border-color:var(--ver)}
+.tl{position:relative;margin-top:24px;padding:48px 0 70px;background:var(--canvas);border:1px solid var(--line);border-radius:8px;box-shadow:var(--elev)}
+.reg{position:absolute;width:12px;height:12px;border-color:var(--ink);opacity:.55}
+.reg.a{top:8px;left:8px;border-top:1px solid;border-left:1px solid}.reg.b{top:8px;right:8px;border-top:1px solid;border-right:1px solid}
+.reg.c{bottom:8px;left:8px;border-bottom:1px solid;border-left:1px solid}.reg.d{bottom:8px;right:8px;border-bottom:1px solid;border-right:1px solid}
+.track{position:relative;margin:0 32px;height:2px;background:var(--ink)}
+.gap{position:absolute;top:-22px;height:46px;background:repeating-linear-gradient(135deg,var(--paper-deep) 0 6px,transparent 6px 12px);border-left:1px dashed var(--line-strong);border-right:1px dashed var(--line-strong)}
+.gap span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font:italic 18px var(--fd);color:var(--ink-soft)}
+.dot{position:absolute;top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--paper-soft);border:2px solid var(--ink)}
+.dot.done{background:var(--jade);border-color:var(--jade)}
+.dot.today{background:var(--ver);border-color:var(--ver);box-shadow:0 0 0 6px var(--glow)}
+.dot b{position:absolute;top:26px;left:50%;transform:translateX(-50%);font:500 11px var(--fm);color:var(--ink-soft);white-space:nowrap}
+.dot i{position:absolute;top:44px;left:50%;transform:translateX(-50%);font:italic 15px var(--fd);color:var(--ink);white-space:nowrap}
+.dot:nth-of-type(even) i{top:-34px}
+.dot.today b{color:var(--ver)}
+@media(max-width:900px){.dot i{display:none}.dot:nth-of-type(even) b{top:-26px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:22px}
+.facts div{border-top:1px solid var(--line-strong);padding-top:8px}
+.facts strong{display:block;font:400 32px/1 var(--fd);white-space:nowrap}
+.facts span{font-size:14px;color:var(--ink-soft)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.slots{list-style:none;margin:0;padding:0}
+.slots>li{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.slots .t{font:500 13px var(--fm);color:var(--ver);white-space:nowrap;padding-top:3px}
+.slots h4{margin:0 0 3px;font-size:16px;font-weight:600}
+.slots p{margin:0;color:var(--ink-soft);font-size:15px}
+.slots q{quotes:"«" "»";color:var(--ink);font-style:italic}
+.how{margin-top:8px;border-top:0;padding-top:0}
+.how summary{min-height:36px;font-size:14px;color:var(--ink)}
+.howb{background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-top:4px}
+.howb p,.howb li{font-size:15px;color:var(--ink);margin:0 0 8px}
+.howb ol,.howb ul{padding-left:22px;margin:4px 0 10px}
+.howb li{padding-left:2px}
+.howb li::marker{color:var(--ink-soft);font:500 13px var(--fm)}
+.howb p:last-child,.howb li:last-child{margin-bottom:0}
+.slots .howb p{color:var(--ink)}
+.card{background:var(--paper-soft);border:1px solid var(--line);border-radius:8px;padding:20px 22px;box-shadow:var(--elev),inset 0 -40px 80px -40px rgba(28,24,20,.04)}
+.card+.card{margin-top:18px}
+.label{font:500 10px var(--fm);text-transform:uppercase;letter-spacing:.2em;color:var(--ink-soft);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.label::before{content:'';width:8px;height:1px;background:var(--ver)}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;font:500 12px var(--fm);color:var(--ink);text-decoration:none;border:1px solid var(--line-strong);border-radius:4px;background:var(--canvas)}
+.chip:hover{border-color:var(--ver)}
+.vl{list-style:none;margin:0;padding:0}.vl li+li{margin-top:6px}
+.vl a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}.vl a:hover{text-decoration-color:var(--ver)}
+.vl small{display:block;font:11px var(--fm);color:var(--ink-soft);letter-spacing:.04em}
+.weeks{display:grid;gap:18px}
+.wk{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:24px;padding:22px 24px;background:var(--paper-soft);border:1px solid var(--line);border-radius:8px}
+.wk.now{border-color:var(--ver);box-shadow:0 0 0 4px var(--glow)}
+.wk .when{font:400 30px/1 var(--fd)}
+.wk .when small{display:block;font:500 12px var(--fm);color:var(--ink-soft);margin-top:8px;letter-spacing:.04em}
+.ex{display:inline-block;margin-top:10px;font:500 11px var(--fm);border:1px solid var(--line-strong);border-radius:4px;padding:3px 6px}
+.wk dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 16px;margin:12px 0 0;font-size:15px}
+.wk dt{color:var(--ink-soft)}
+.wk dd{margin:0}
+.wk.brk{background:repeating-linear-gradient(135deg,var(--paper-deep) 0 8px,var(--paper-soft) 8px 16px)}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:15px;list-style:none}
+summary::before{content:'+';font:500 16px var(--fm);width:22px;color:var(--ver)}
+details[open] summary::before{content:'−'}
+.status{display:inline-flex;align-items:center;gap:6px;font:500 11px var(--fm);color:var(--ink-soft);margin-left:10px;vertical-align:middle;font-style:normal}
+.status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink-fade)}
+.status[data-state=today]{color:var(--ver)}.status[data-state=today]::before{background:var(--ver);animation:pulse 1.2s ease-in-out infinite}
+.status[data-state=done]::before{background:var(--jade)}
+@keyframes pulse{50%{transform:scale(.8);opacity:.45}}
+.blanks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.blank{display:flex;flex-direction:column;background:var(--paper-soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.blank h3{font-size:22px;margin-bottom:4px}
+.blank .meta{font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+pre{white-space:pre-wrap;background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:14px;font:13px/1.65 var(--fm);margin:0 0 12px;flex:1;max-height:340px;overflow:auto}
+button{font:500 14px var(--fb);min-height:44px;padding:0 18px;background:var(--ink);color:var(--paper-soft);border:1px solid var(--ink);border-radius:4px;cursor:pointer;transition:background .12s,border-color .12s;align-self:flex-start}
+button:hover{background:var(--ver);border-color:var(--ver);box-shadow:0 4px 12px var(--glow)}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ver);outline-offset:3px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font:500 10px var(--fm);text-transform:uppercase;letter-spacing:.2em;color:var(--ink-soft);margin-bottom:6px}
+input{width:100%;font:16px var(--fm);padding:10px 12px;min-height:44px;background:var(--canvas);color:var(--ink);border:1px solid var(--line-strong);border-radius:4px;transition:border-color .12s,box-shadow .12s}
+input:focus{outline:none;border-color:var(--ver);box-shadow:0 0 0 4px var(--glow)}
+.big{font:400 clamp(36px,5vw,52px)/1 var(--fd);color:var(--ver);white-space:nowrap}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.rows b{font:500 14px var(--fm);white-space:nowrap}
+.scripts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:15px}
+.scripts b{font-family:var(--fm);font-size:13px}
+.src{width:100%;border-collapse:collapse;font-size:15px}
+.src th{text-align:left;font:500 10px var(--fm);text-transform:uppercase;letter-spacing:.2em;color:var(--ink-soft);padding:8px 10px;border-bottom:1px solid var(--line-strong)}
+.src td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.src a{color:var(--ink);text-decoration-color:var(--ver);text-underline-offset:3px}
+.lvl{font:500 11px var(--fm);white-space:nowrap}
+.lvl::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.lvl.h::before{background:var(--jade)}.lvl.m::before{background:var(--amber)}.lvl.l::before{background:var(--ver)}
+.note{font-size:14px;color:var(--ink-soft)}
+footer{padding:28px 0 48px;font-size:14px;color:var(--ink-soft)}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wrap{padding:0 20px}.mast::after{left:20px}.wk{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px}.wk dl{grid-template-columns:minmax(0,1fr);gap:2px}.wk dt{margin-top:8px}.calc,.scripts{grid-template-columns:minmax(0,1fr)}
+.slots>li{grid-template-columns:minmax(0,1fr);gap:2px}.src thead{display:none}.src tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.src td{border:0;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="band mast">
+<div class="wrap">
+<h1>Сверхдоходы вдвоём</h1>
+<p class="lead">15 упражнений курса за 9 созвонов, со 2 декабря по 17 февраля, с перерывом на праздники. Думаем и вспоминаем вслух на звонке, дома только доделываем, не больше 20 минут. После каждого звонка у каждого одно реальное денежное действие на неделю.</p>
+<div class="tl" role="img" aria-label="Календарь: 9 созвонов по средам, перерыв с 17 декабря по 12 января">
+<i class="reg a"></i><i class="reg b"></i><i class="reg c"></i><i class="reg d"></i>
+<div class="track" id="track"></div>
+</div>
+<div class="facts">
+<div><strong>9</strong><span>созвонов по средам</span></div>
+<div><strong>15</strong><span>упражнений</span></div>
+<div><strong>~60 мин</strong><span>один звонок</span></div>
+<div><strong>≤20 мин</strong><span>домашки в неделю</span></div>
+<div><strong>4 недели</strong><span>каникулы</span></div>
+</div>
+<nav class="nav" aria-label="Разделы">
+<a href="#next">Ближайший звонок</a><a href="#store">Где что хранить</a><a href="#weeks">Все звонки</a><a href="#rules">Правила</a><a href="#blanks">Бланки</a><a href="#videos">Видео курса</a><a href="#calc9">Калькулятор</a><a href="#sources">Источники</a>
+</nav>
+</div>
+</header>
+
+<section class="band" id="next">
+<div class="wrap">
+<div class="grid2">
+<div>
+<h2 id="nx-title"></h2>
+<p class="lead" id="nx-lead"></p>
+<ol class="slots" id="nx-steps"></ol>
+</div>
+<aside>
+<div class="card"><div class="label">Подготовить к звонку</div><p id="nx-need" style="margin:0;font-size:15px"></p></div>
+<div class="card"><div class="label">Бланки этого звонка</div><div class="chips" id="nx-blanks"></div></div>
+<div class="card"><div class="label">Видео курса, по желанию</div><ul class="vl" id="nx-vids"></ul></div>
+<div class="card"><div class="label">Роли</div><ul>
+<li><b>Ведущий</b> держит время, зачитывает справку и задаёт вопросы по сценарию. Меняется каждую неделю.</li>
+<li><b>Второй</b> записывает в чат всё, что нужно сохранить: оценки, разогрев, действия.</li>
+<li>Слова в кавычках можно читать прямо по странице.</li>
+</ul></div>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="band" id="store">
+<div class="wrap">
+<h2>Где что хранить</h2>
+<p class="lead">Три места, и у каждого своя задача. Ничего не нужно настраивать.</p>
+<div class="blanks">
+<div class="card" style="margin:0"><div class="label">Тетрадь у каждого</div><ul>
+<li>Всё личное: списки, письмо от денег, суммы, листы для упр. 15 и 19.</li>
+<li>Автор курса прямо просит писать ручкой и не в телефоне.</li>
+<li>Первая страница: шапка из бланка, дальше пишете сами.</li>
+</ul></div>
+<div class="card" style="margin:0"><div class="label">Общий чат вдвоём</div><ul>
+<li>Оценки 1–10, разогрев, действия, барометр, фото листов, если хочется показать.</li>
+<li>Метки, чтобы потом найти: #оценка #действие #разогрев #барометр #вижу.</li>
+<li>Закрепить ссылку на эту страницу.</li>
+</ul></div>
+<div class="card" style="margin:0"><div class="label">Эта страница</div><ul>
+<li>Сценарии звонков, бланки и калькулятор.</li>
+<li>Ответы она не хранит и друг другу их не показывает: только цифры калькулятора и только в вашем браузере.</li>
+<li>Бланк копируется кнопкой в заметки или чат.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="weeks">
+<div class="wrap">
+<h2>Все звонки</h2>
+<div class="weeks" id="wk"></div>
+</div>
+</section>
+
+<section class="band" id="rules">
+<div class="wrap">
+<h2>Правила пары</h2>
+<div class="blanks">
+<div class="card" style="margin:0"><div class="label">Чтобы дойти до конца</div><ul>
+<li>Звонок не отменяем. Если не успели, делаем 15 минут: оценки и действие.</li>
+<li>Домашка не дольше 20 минут, с таймером. Прозвенел таймер, значит задание сделано в той версии, что успели.</li>
+<li>У любого задания есть минимальная версия: 10 пунктов вместо 30 тоже считаются.</li>
+<li>Пропуск лучше вранья. «Не сделал» это нормальный отчёт.</li>
+<li>В чате счётчик: сделанные задания и сделанные действия.</li>
+</ul></div>
+<div class="card" style="margin:0"><div class="label">Чтобы было безопасно</div><ul>
+<li>Не оцениваем суммы друг друга и не советуем без запроса.</li>
+<li>Свои цифры каждый называет сам и столько, сколько хочет.</li>
+<li>Всё сказанное на звонке остаётся между нами.</li>
+<li>Если упражнение поднимает тяжёлое, его можно пропустить без объяснений. Часть 2 упражнения 4 делаем только поодиночке.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="blanks">
+<div class="wrap">
+<h2>Бланки</h2>
+<p class="lead">По одному на упражнение плюс WOOP и сценарии Клонца. Скопируйте в заметки или перепишите шапку в тетрадь.</p>
+<div class="blanks" id="bl"></div>
+</div>
+</section>
+
+<section class="band" id="videos">
+<div class="wrap">
+<h2>Видео курса</h2>
+<p class="lead">Все 20 записей из плейлиста курса, по порядку. Каждое привязано к звонку, где идёт его блок.</p>
+<p class="note" style="margin-bottom:14px">Видео не входят в домашку на 20 минут. Смотрите по желанию, можно на скорости 1.5. Длинные эфиры удобно оставить на каникулы. Привязка сделана по названию блока: Block1 это упражнения 1–5, Block3 это 8–9, Block4 это 11, Block6 это 13–19. У блоков 2 и 5 в нашем наборе упражнений нет, поэтому они стоят на каникулах как фон.</p>
+<div style="overflow-x:auto">
+<table class="src">
+<thead><tr><th>#</th><th>Видео</th><th>Блок</th><th>К какому звонку</th></tr></thead>
+<tbody id="vids"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="calc9">
+<div class="wrap">
+<h2>Калькулятор к упражнению 9</h2>
+<div class="card">
+<div class="calc">
+<div>
+<label class="field"><span>Сейчас безопасно, ₽ в месяц</span><input id="c1" type="number" inputmode="numeric" value="200000" min="0" step="1000"></label>
+<label class="field"><span>Хочу, ₽ в месяц</span><input id="c2" type="number" inputmode="numeric" value="300000" min="0" step="1000"></label>
+<label class="field"><span>Депозит, % годовых</span><input id="c3" type="number" inputmode="decimal" value="14" min="0" step="0.5"></label>
+<label class="field"><span>Лет</span><input id="c4" type="number" inputmode="numeric" value="5" min="1" max="40" step="1"></label>
+</div>
+<div>
+<div class="label">За весь срок, если класть разницу на депозит</div>
+<div class="big" id="r0">0</div>
+<div class="rows" style="margin-top:16px">
+<div><span>Разница в месяц</span><b id="r1"></b></div>
+<div><span>Разница в год</span><b id="r2"></b></div>
+<div><span>За весь срок без процентов</span><b id="r3"></b></div>
+<div><span>Из них дали проценты</span><b id="r4"></b></div>
+</div>
+<p class="note" style="margin-top:10px">Стоят примерные суммы, впишите свои. Разница вносится в конце каждого года. Если цифра не зажигает, попробуйте сумму, от которой становится волнительно.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Источники и насколько им верить</h2>
+<p class="note" style="margin-bottom:14px"><span class="lvl h">высокая</span> серия работ или повторено разными группами. <span class="lvl m">средняя</span> одна сильная работа или есть оговорки. <span class="lvl l">низкая</span> не повторилось или это не исследование.</p>
+<div style="overflow-x:auto">
+<table class="src">
+<thead><tr><th>Идея</th><th>Где в плане</th><th>Надёжность</th><th>Источник</th></tr></thead>
+<tbody id="src"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<footer><div class="wrap">Курс «Сверхдоходы». План для двоих, собран 2 декабря 2026. Научные справки проверены по первоисточникам или их обзорам, кроме строк с пометкой «по памяти».</div></footer>
+
+<script>
+{
+const D=(y,m,d)=>new Date(y,m-1,d);
+const MORE={
+"Оценки":"<p><b>Зачем.</b> Короткий вход в тему и цифры, по которым 17 февраля будет видно, изменилось ли что-то.</p><p><b>Как.</b> Каждый называет число от 1 до 10, где 1 это «с деньгами всё тяжело», а 10 это «спокойно и легко». И одну фразу почему. Второй пишет в чат: «#оценка 9 дек: Аня 5, Боря 7».</p>",
+"Отчёт":"<p><b>Как.</b> Сначала каждый говорит про своё действие с прошлой недели: сделал, не сделал или сделал наполовину, и что вышло. Потом зачитывает 3 пункта из домашки, которые зацепили. Друг не оценивает и не советует, только слушает. Можно сказать «спасибо» или «услышал».</p>",
+"Упражнение 1 пинг-понгом":"<p><b>Что это.</b> Первое упражнение курса: быстро, не думая, назвать 30 вещей, которыми для тебя являются деньги. Когда нет времени думать, вылезает то, что на самом деле сидит в голове.</p><p><b>Зачем метроном.</b> Он задаёт темп, чтобы не зависать. Каждые 2–3 удара отвечает следующий.</p><ol><li>Включите метроном на 80 ударов в минуту, чтобы его слышали оба.</li><li>Ведущий говорит «деньги — это…» и сам отвечает первым, одним-двумя словами.</li><li>Сразу отвечает второй. Дальше по очереди, как мячик в пинг-понге.</li><li>Каждый записывает в тетрадь только свои ответы, коротко, в столбик с номерами.</li><li>Ничего не приходит? Говорите «пас», ход переходит к другу.</li><li>Повторять чужое слово можно, если оно и про вас.</li></ol><p><b>Пример.</b> Аня: «свобода». Боря: «работа». Аня: «страх». Боря: «отпуск». Аня: «мамины слова». Боря: «пас». Аня: «игра»…</p>",
+"Тяжёлое":"<p><b>Что это.</b> Автор курса просит посмотреть на свой список и заметить «тяжёлые» слова, то есть те, от которых становится грустно, тревожно или стыдно.</p><p><b>Как.</b> Каждый молча, 3 минуты, обводит такие слова в своём списке. Например: страх, долг, нехватка, грязь, контроль, стыд, нельзя. Вслух говорите только число: «у меня 6 тяжёлых из 30». Почему они там, не обсуждаем. Задача просто заметить, а не исправлять или ругать себя.</p>",
+"Разметка по Клонцу":"<p><b>Что это.</b> Психолог Брэд Клонц заметил, что у людей встречаются 4 типичных убеждения о деньгах. Обычно человек их не осознаёт, но они влияют на то, как он зарабатывает и тратит. Мы проверяем, какое из них чаще слышно в ваших 30 словах.</p><p><b>Четыре убеждения и слова, которые на них указывают:</b></p><ul><li><b>И, избегание.</b> «Деньги это тревожно и немного стыдно, лучше о них не думать». Слова: страх, долг, грязь, жадность, проблемы.</li><li><b>П, поклонение.</b> «Будет больше денег, и всё наладится». Слова: свобода, счастье, спасение, решение всего.</li><li><b>С, статус.</b> «Деньги показывают, чего я стою». Слова: успех, уважение, признание, статус, хорошая машина.</li><li><b>Б, бдительность.</b> «Деньги надо беречь и копить». Слова: подушка, запас, экономия, безопасность, контроль.</li></ul><ol><li>Ведущий читает эти четыре описания вслух.</li><li>Каждый идёт по своему списку и ставит рядом с каждым словом букву. Если слово ни на что не похоже, например «работа» или «еда», оставьте его без буквы. На всё 3 минуты.</li><li>Каждый считает, сколько у него каждой буквы. Буква, которой больше всего, это ваша <b>ведущая буква</b>.</li><li>Игра: прежде чем назвать свою, каждый угадывает ведущую букву друга по тому, что слышал в пинг-понге. Потом оба называют свои. 2 минуты обсудить: совпало, удивило?</li><li>Список не выбрасывайте. 17 февраля сделаете то же самое и сравните.</li></ol><p><b>Пример.</b> У Ани из 30 слов: И 8, П 5, С 2, Б 9, без буквы 6. Ведущая буква Б. Боря угадывал И, и это повод поговорить.</p><p><b>Важно.</b> Хороших и плохих букв нет, это не тест. По исследованию Клонца с более здоровыми привычками чаще связана Б, а И, П и С чаще с проблемами. Но цель сегодня заметить, а не исправить.</p>",
+"Запуск барометра":"<p><b>Что это.</b> Упражнение 16 курса в виде игры. Замечать вокруг, насколько по-разному стоит одно и то же. Это расширяет представление о том, сколько можно брать за свою работу.</p><p><b>Правила.</b> Находка это «что, самая низкая цена, самая высокая цена, во сколько раз». Кидаете в чат с меткой #барометр, можно с фото ценника. 13 января побеждает самая большая разница.</p><p><b>Пример.</b> «#барометр стрижка: 800 ₽ у дома, 15 000 ₽ в салоне на Патриках, в 19 раз».</p><p>Если внутри звучит «глупо столько платить», это тоже стоит записать. Автор курса просит голос не ругать, а заметить, что кому-то ровно это подходит.</p>",
+"Разогрев домашки":"<p><b>Зачем.</b> Самое трудное в домашке это вспомнить и придумать. Вы делаете это здесь вслух, а дома остаётся только переписать и дописать, 20 минут.</p><ol><li>Первый вслух называет 3 случая, когда в его жизни появлялись или росли деньги. Например: первая подработка, первая зарплата, первый раз попросил больше и дали.</li><li>Потом 5 вещей, на которые он потратил бы большие свободные деньги. Конкретно: не «путешествовать», а «две недели на Камчатке».</li><li>Второй всё записывает в чат с меткой #разогрев. Потом меняетесь.</li></ol>",
+"Действие по WOOP":"<p><b>Что это.</b> WOOP это способ превратить желание в конкретное действие. Четыре строки: Wish (желание), Outcome (лучший результат), Obstacle (препятствие), Plan (план). Психолог Габриэле Эттинген показала, что одни приятные мечты снижают силы. Работает, когда рядом с мечтой честно названо препятствие и есть план «если, то».</p><ol><li><b>Желание.</b> Что хочу сделать на этой неделе, маленькое и выполнимое.</li><li><b>Лучший результат.</b> Что будет, когда сделаю, и как я себя почувствую.</li><li><b>Препятствие внутри меня.</b> Не «нет времени», а что во мне помешает: страх, лень, «неудобно».</li><li><b>План.</b> «Если появится это препятствие, то я сделаю вот что». Плюс когда и где.</li></ol><p><b>Пример.</b> Желание: узнать, сколько берут за час коллеги. Результат: пойму, где моя цена, станет спокойнее. Препятствие: стыдно спрашивать. План: если станет стыдно, напишу «собираю рынок для себя, поделюсь итогом». Когда: четверг, 11:00, после созвона.</p>",
+"Свидетель":"<p><b>Что это.</b> Свои сильные стороны, сказанные чужим голосом, звучат убедительнее, чем когда читаешь их сам.</p><p><b>Как.</b> Ведущий отдаёт другу свой список «я могу». Друг читает медленно, глядя в камеру, и меняет «я могу» на «ты можешь». Например, «я могу найти работу в другой стране» превращается в «ты можешь найти работу в другой стране». Ведущий только слушает и не комментирует. В конце называет один пункт, который тронул сильнее всего.</p>",
+"Темы в «хочу»":"<p><b>Как.</b> Ведущий кидает в чат свои 30 «хочу». Второй 3 минуты читает и ищет, что повторяется: дом, путешествия, учёба, время для себя. И самое неожиданное «хочу». Автор курса говорит, что в неожиданных пунктах часто и есть настоящие желания. Например, вдруг «свой сад» у человека, который никогда не думал о даче.</p>",
+"Время или вещи":"<p><b>Почему.</b> В исследовании Уилланс 2017 года люди были счастливее, когда платили за то, что освобождает время (уборка, доставка, помощник), чем за вещи. Посчитайте, сколько таких пунктов в вашем списке. Если мало, это повод подумать.</p>",
+"Батл, 4 раунда":"<p><b>Что это.</b> Упражнение 8, которое автор называет главным в курсе: на любую тему придумать 10 идей. Первые 5–7 даются легко, остальные со скрипом, и ради этого скрипа его и делают.</p><ol><li>Ведущий объявляет тему из 4 выбранных, например «10 способов найти первого клиента».</li><li>Таймер на 4 минуты. Оба пишут молча, глупые и невозможные идеи тоже считаются.</li><li>Каждый за минуту зачитывает 3 свои лучшие.</li><li>Очки: 1 очко тому, у кого больше идей. 1 очко за самую безумную идею, её выбирает соперник.</li><li>Ведущий пишет счёт в чат. Следующая тема.</li></ol>",
+"Вопросы родным":"<p><b>Зачем.</b> На праздниках вы увидите семью. Упражнение 4 просит узнать, как родные зарабатывали, и найти в этом опору: «у меня есть доступ к…». Например, бабушка в 50 лет выучилась на бухгалтера, значит «у меня есть доступ к смене профессии в любом возрасте».</p><p><b>Как.</b> Возьмите 4 вопроса из бланка 4 и вместе придумайте пятый. Запишите в чат, чтобы на празднике было под рукой.</p>",
+"Голос денег":"<p><b>Как.</b> Каждый выбирает из своего письма от денег кусок, который удивил больше всего, и читает его вслух, не больше 2 минут. Друг не толкует и не советует. Он отвечает одной фразой: «я услышал, что деньги тебе сказали…» и пересказывает своими словами.</p>",
+"Упражнение 13, ведущий":"<p><b>Что это.</b> Упражнение 13: из трудных моментов жизни собрать короткие фразы о себе, которые поддерживают. Автор курса говорит себе «я всегда выкручусь», и это работает как талисман.</p><ol><li>Ведущий ставит таймер на минуту и рассказывает трудный эпизод: что случилось и как выбрался. Например, уволили, и через месяц нашёл работу лучше.</li><li>Так 5 эпизодов, по минуте каждый.</li><li>Второй слушает и записывает, какую силу видит: «быстро восстанавливается», «находит выход».</li><li>Потом предлагает 3–5 фраз: «ты всегда найдёшь выход», «ты как феникс».</li><li>Ведущий выбирает 1–2, которые звучат, и говорит их вслух от себя: «я всегда найду выход».</li></ol>",
+"Аукцион ведущего":"<p><b>Что это.</b> Упражнение 11: представить, что за твой час консультации платят определённую сумму, и следить, что чувствует тело. Где-то сумма кажется слишком маленькой, а где-то такой большой, что неловко.</p><ol><li>Второй играет клиента: «мне нужен твой час по теме … Сколько стоит?»</li><li>Ведущий называет цену первым. Это тренировка: кто называет цену первым, тот задаёт рамку разговора.</li><li>Дальше второй идёт по лесенке из бланка 11: «а за 5 тысяч? за 10? за 25? за 60?»</li><li>На каждой ступени ведущий отвечает одним словом, что чувствует: ок, мало, жмёт, стыдно, смешно.</li><li>Когда становится неприятно всерьёз, ведущий говорит «стоп». Это <b>стоп-цена</b>, второй её записывает.</li></ol><p><b>Пример.</b> 5 000 «мало», 10 000 «ок», 25 000 «жмёт», 60 000 «стыдно, стоп». Стоп-цена 60 000.</p>",
+"Три минуты на ступень выше":"<p><b>Зачем.</b> Автор курса предлагает постоять на цене, которая уже напрягает, но не слишком. Если повторять несколько дней, ощущения меняются.</p><p><b>Как.</b> Берёте ступень сразу за последней комфортной. В примере выше это 25 000. Таймер на 3 минуты. Второй каждые 30 секунд говорит: «беру твой час за 25 000». Ведущий отвечает: «да, мой час стоит 25 000». В остальное время просто молча замечайте, что в теле.</p>",
+"Разогрев к упражнению 9":"<p><b>Что нужно назвать.</b> Разговор о деньгах, который вы давно откладываете: поднять цены, попросить прибавку, перестать работать бесплатно. И две суммы в месяц. «Безопасно» значит то, что вы легко назвали бы уже сейчас. «Хочу» значит сумма, от которой внутри «да, так правильно», даже если страшно. Дома эти цифры пойдут в калькулятор.</p>",
+"Репетиция ведущего":"<p><b>Как.</b> Второй играет того, с кем будет разговор: начальника, клиента, партнёра. Ведущий начинает разговор своими 3 фразами из бланка 9 и называет цифру первым.</p><ol><li><b>Раунд 1, мягкий.</b> «Собеседник» слушает и соглашается. Это чтобы просто произнести всё вслух.</li><li><b>Раунд 2, жёсткий.</b> «Собеседник» возражает: «бюджета нет», «а почему так дорого?», «давай вернёмся позже». Ведущий тренируется не сдаваться сразу.</li><li>После каждого раунда второй говорит одно, что сработало, и одно, что можно усилить.</li></ol>",
+"Разогрев к упражнению 15":"<p><b>Что нужно назвать.</b> Три уровня дохода в месяц или в год, как вам привычнее. <b>Легко</b>: этот доход я сделаю, даже если все проекты встанут. <b>Волнительно</b>: смогу, если напрягусь и повезёт. <b>Не выдержу</b>: кажется нереальным, но не заоблачным, обычно в 3–10 раз больше. И откуда в каждом случае деньги: работа, клиенты, своё дело.</p>",
+"Листы ведущего":"<p><b>Что это.</b> Упражнение 15. Три листа бумаги с тремя уровнями дохода лежат на полу. Вы встаёте на каждый и представляете, что уже так живёте и зарабатываете. Тело подсказывает, где спокойно, где волнительно, а где хочется сойти. Если стоять на страшном листе регулярно, он постепенно становится привычнее.</p><ol><li>Разложите 3 листа в ряд. Поставьте камеру так, чтобы друг видел вас целиком.</li><li>Перед началом назовите тревогу от 0 до 10.</li><li>Встаньте на лист 1 на 2 минуты, потом на лист 2 на 2 минуты, потом на лист 3 на 3 минуты.</li><li>Раз в минуту второй спрашивает: «что сейчас в теле? что приходит в голову?» Отвечайте коротко.</li><li>После каждого листа снова тревога от 0 до 10. Второй записывает в таблицу из бланка 15.</li></ol><p>Если на третьем листе очень тяжело, можно сойти раньше. Это тоже результат.</p>",
+"Моя пятёрка":"<p><b>Что это.</b> Упражнение 17. Есть популярная мысль, что мы похожи на 5 людей, с которыми больше всего общаемся. Научно это не доказано, но полезно посмотреть, кто задаёт вашу «норму» по деньгам.</p><p><b>Как.</b> Каждый перечисляет 5 человек (можно без имён: «коллега», «сестра») и говорит про каждого, он зарабатывает больше, меньше или так же. Потом друг спрашивает: «кого бы ты хотел видеть ближе и под каким поводом с ним встретишься?»</p>",
+"Чужие туфли":"<p><b>Что это.</b> Упражнение 18, автор называет его самым странным в курсе. На время представить себя другим человеком, «надеть его туфли», и заметить, как он смотрит на деньги. Потом «взять себе щепотку» его качеств.</p><ol><li>Ведущий молча выбирает человека, которого знают оба: общего знакомого, публичного человека, можно автора курса.</li><li>3 минуты говорит от его лица на тему «как я назначаю цену и как отношусь к деньгам», его словами и интонациями.</li><li>Второй угадывает, кто это.</li><li>Ведущий заканчивает: «беру себе щепотку его смелости» (или чего захочется).</li></ol>",
+"Пинг-понг к упражнению 19":"<p><b>Что это.</b> Подготовка к финальному упражнению: пять листов о себе. Вы накидываете начало каждого листа вслух, а дома дописываете.</p><p><b>Листы.</b> 1. Денежные установки в позитиве, без «не»: «деньги приходят ко мне из разных мест». 2. Суперсилы, за что себя хвалю: «я умею договариваться». 3. Опоры, кто и что меня держит. 4. Благодарности. 5. Мечты, как я хочу жить.</p><p><b>Как.</b> На каждый лист по очереди называете по 3 пункта. Второй записывает в чат.</p>",
+"Лестница":"<p><b>Что это.</b> Финал упражнения 19. Читаете свои 5 листов вслух, и с каждым листом делаете шаг вперёд, как будто поднимаетесь по лестнице к жизни, которую хотите.</p><p><b>Как.</b> Встаньте так, чтобы впереди было место для 5 шагов, камера видит вас. Прочитайте лист 1 целиком вслух и шагните. Потом лист 2 и шаг, и так до пятого. Друг молча слушает, а в конце называет одну фразу, которая ему запомнилась.</p>",
+"Повтор Клонца":"<p><b>Как.</b> Повторяете то же, что 2 декабря, но короче: 5 минут пинг-понга «деньги — это…», по 15 слов. Потом расставляете буквы И, П, С, Б, как в первый раз. Сравните со старым списком: какой буквы стало больше, какой меньше, сколько тяжёлых слов было и сколько стало.</p>"
+};
+const STD=(sci)=>[
+["0–5","Оценки","Каждый: <q>как я сейчас с деньгами, от 1 до 10, и одна фраза почему</q>. Второй пишет в чат с меткой #оценка."],
+["5–6","Научная справка","Ведущий зачитывает: "+sci],
+["6–12","Отчёт","Каждый: <q>моё действие было… сделал или нет… что вышло</q>. Потом 3 пункта из домашки, которые зацепили. Без оценок и советов."]];
+const END=(act)=>[
+["52–58","Действие по WOOP","Каждый проговаривает бланк WOOP вслух. Ведущий спрашивает: <q>что внутри тебя помешает?</q> Ответ «ничего» не принимается. Итог в чат с меткой #действие: <q>если …, то я …, когда и где</q>. Подсказка: "+act+"."],
+["58–60","Одно слово","Каждый: <q>с каким чувством ухожу</q>. Второй пишет в чат домашку на неделю."]];
+const calls=[
+{d:D(2026,12,2),t:"Старт",ex:"1, 16",bl:["b1","bk","b16","bw"],
+need:"Тетрадь и ручка у каждого. Метроном в телефоне на 80 ударов. Таймер. Общий чат заведён.",
+lead:"Домашки нет. Цель: договориться, один раз сделать упражнение вместе и уйти с маленьким делом.",
+home:"Бланк 3: 10 минут. Бланк 5: 10 минут.",
+sci:"Четыре денежных сценария Клонца. Убеждения о деньгах обычно не осознаются и складываются рано.",
+act:"Первое маленькое действие по WOOP",
+steps:[
+["0–3","Вход","Ведущий читает: <q>Мы проходим 15 упражнений за 9 звонков. Думаем вслух здесь, дома не больше 20 минут. После каждого звонка у каждого одно реальное действие.</q>"],
+["3–8","Зачем я здесь","Каждый по очереди: <q>чего я хочу от этих 9 недель, одной фразой</q> и <q>как я сейчас с деньгами, от 1 до 10</q>. Второй пишет обе цифры в чат: «#оценка 2 дек». Их сравните 17 февраля."],
+["8–15","Договор","Ведущий читает правила со страницы. Каждый добавляет одно своё правило. Решаете: день и время звонков, кто ведёт 9 декабря."],
+["15–27","Упражнение 1 пинг-понгом","Метроном на 80. Ведущий говорит: <q>деньги — это…</q>. По очереди отвечаете одним-двумя словами, без пауз. Каждый записывает только свои ответы. Если пусто, говорите «пас». Стоп, когда у обоих по 30 или прошло 10 минут."],
+["27–30","Тяжёлое","Каждый молча обводит в своём списке тяжёлые слова: страх, долг, груз. Вслух только число: <q>у меня 6 тяжёлых из 30</q>. Причины не обсуждаем. Автор курса просит себя не ругать, а просто заметить."],
+["30–37","Разметка по Клонцу","Смотрим, какое из 4 типичных убеждений о деньгах чаще звучит в ваших 30 словах. Каждый ставит рядом со своими словами буквы, считает их и угадывает, какая буква главная у друга. Подробно с примером ниже."],
+["37–42","Запуск барометра","Каждый называет самый большой разброс цен, который знает. Пример автора: билет на Сапсан от 3 до 30 тысяч, в 10 раз. Правила игры в бланке 16. До 16 декабря находки идут в чат с меткой #барометр."],
+["42–52","Разогрев домашки","Первый вслух называет 3 денежные вехи жизни: первые деньги, первый рост, самое смелое решение. Потом 5 конкретных «хочу»: не «путешествовать», а «Камчатка». Второй пишет в чат с меткой #разогрев. Меняетесь."]]},
+{d:D(2026,12,9),t:"Опора и желания",ex:"3, 5",bl:["b3","b5","bw"],
+need:"Заполненные бланки 3 и 5. Маркер или цветная ручка.",
+lead:"Сегодня друг становится свидетелем: говорит тебе твои же сильные стороны и видит в твоих желаниях то, что ты пропускаешь.",
+home:"Ничего, только действие. Батл 16 декабря идёт без подготовки.",
+sci:"Уилланс и коллеги, 2017: трата на то, чтобы освободить время, делает счастливее, чем покупка вещей. Киллингсворт и Канеман, 2023: у большинства счастье растёт с доходом без потолка, каждое удвоение дохода даёт похожую прибавку.",
+act:"одно «хочу», которое можно приблизить на этой неделе",
+steps:[
+["12–24","Свидетель","Второй читает список «я могу» ведущего вслух, медленно, заменяя «я могу» на <q>ты можешь</q>. Ведущий только слушает. Потом называет один пункт, который отозвался сильнее всего. Меняетесь."],
+["24–34","Темы в «хочу»","Ведущий присылает в чат свои 30 «хочу». Второй 3 минуты читает и называет общие темы и самый неожиданный пункт. Ведущий отвечает, согласен ли. Меняетесь."],
+["34–39","Время или вещи","Каждый маркером отмечает «хочу», которые покупают время: уборка, доставка, помощник, такси. Вслух: <q>из 30 моих хочу время покупают …</q>."],
+["39–44","Удвоение","Каждый: <q>если бы мой доход удвоился, первыми я сделал бы эти 3 хочу…</q>"],
+["44–52","Выбор списков к батлу","Ведущий читает 10 тем из бланка 8. Каждый выбирает 2 темы, всего 4 на батл. Второй пишет их в чат."]]},
+{d:D(2026,12,16),t:"Батл идей",ex:"8",bl:["b8","b4","b2","bw"],
+need:"Бумага, таймер, 4 темы из чата.",
+lead:"Самое энергичное упражнение курса перед каникулами. В конце вместе готовим задания на праздники.",
+home:"Каникулы: бланк 4 и бланк 2, по 10–15 минут. Фоном бланки 14 и 16.",
+sci:"Мани и коллеги, 2013: денежная тревога съедает внимание, фермеры решали тесты хуже до урожая, чем после. Отсюда туннельное зрение. 10 идей тренируют выход из туннеля.",
+act:"проверить одну идею из батла до 31 декабря",
+steps:[
+["12–34","Батл, 4 раунда","На каждую тему: таймер на 4 минуты, оба молча пишут 10 идей. Потом по минуте каждый зачитывает свои 3 лучшие. Очко за больше идей и очко за самую безумную, её выбирает соперник. Ведущий ведёт счёт в чате."],
+["34–40","Подарок другу","Каждый дописывает 3 идеи в любой список друга, вслух. Потом каждый выбирает одну идею, которую реально проверить до 31 декабря."],
+["40–47","Вопросы родным","Вместе составляете 5 вопросов для упражнения 4. Стартовые есть в бланке 4. Второй пишет в чат с меткой #разогрев."],
+["47–52","Вопросы деньгам","Каждый вслух называет 3 вопроса, которые задаст своим деньгам в письме. Например: <q>что мне сделать, чтобы зарабатывать больше?</q> Второй пишет в чат."],
+["52–57","Действие по WOOP","Как обычно, подсказка: проверить одну идею батла до 31 декабря."],
+["57–60","Правила каникул","Ведущий читает: барометр и «это есть во мне» в чат минимум раз в неделю. Бланки 4 и 2 к 13 января. Следующий звонок 13 января."]]},
+{brk:1,d:D(2026,12,17),e:D(2027,1,12),t:"Каникулы",ex:"4, 2, 14, 16",bl:["b4","b2","b14","b16"],
+home:"Бланк 4: задать родным вопросы из чата за праздничным столом, потом 10 минут записать 5 «у меня есть доступ к…». Бланк 2: одно письмо от лица денег, 15 минут от руки. Часть 2 упражнения 4 только поодиночке и только если вы в устойчивом состоянии. Оставшиеся списки упражнения 8 по желанию, по 5 минут на список.",
+live:"Звонков нет. В чате фоном упражнение 14 «это есть во мне» и барометр цен, минимум одна находка в неделю. Победителя барометра выбираем 13 января."},
+{d:D(2027,1,13),t:"Корни и голос денег",ex:"4, 2, 13",bl:["b13","bw"],
+need:"Письмо от денег и список «доступ к…». Таймер.",
+lead:"Возвращаемся после праздников: делимся находками и целиком на звонке делаем упражнение 13.",
+home:"Ничего, только действие. Аукцион 20 января идёт без подготовки.",
+sci:"Письмо от лица денег близко к экспрессивному письму. Мета-анализ 146 исследований: эффект настоящий, но маленький (r ≈ 0,075). Пишите не только советы, но и чувства.",
+act:"сказать себе фразу-талисман в одной реальной трудной ситуации",
+steps:[
+["12–16","Победитель барометра","Каждый называет свою лучшую находку за каникулы. Ведущий объявляет победителя по разбросу «во сколько раз»."],
+["16–24","Голос денег","Каждый зачитывает самый неожиданный кусок письма, до 2 минут. Друг отвечает одной фразой: <q>я услышал, что деньги тебе сказали…</q>"],
+["24–30","Семья","Каждый читает свои 5 «у меня есть доступ к…». Друг выбирает тот, что прозвучал сильнее всего, и говорит почему."],
+["30–40","Упражнение 13, ведущий","Ведущий рассказывает 5 трудных эпизодов жизни, по минуте на каждый, таймер: что случилось и как выбрался. Второй записывает в бланк 13, что сильного видит. Потом предлагает 3–5 фраз-талисманов: <q>ты всегда выкрутишься</q>. Ведущий выбирает 1–2 и произносит от первого лица."],
+["40–50","Упражнение 13, второй","Меняетесь ролями."],
+["50–52","К аукциону","Каждый называет тему, по которой его час могли бы купить. Если тем две, называет обе."]]},
+{d:D(2027,1,20),t:"Цена моего часа",ex:"11",bl:["b11","b9","bw"],
+need:"Бланк 11. Тема своего часа из чата.",
+lead:"Аукцион: друг покупает твой час и поднимает цену, а ты следишь, где тело говорит «стоп».",
+home:"Бланк 9: 5 минут вбить цифры в калькулятор, 10 минут записать первые 3 фразы разговора.",
+sci:"Галински и Мусвайлер, 2001: кто первым называет цену, сдвигает итог в свою пользу. Шив, Кармон, Ариели, 2005: со скидкой тот же напиток работал хуже, люди решали меньше головоломок.",
+act:"3 минуты в день стоять на новой цене",
+steps:[
+["12–24","Аукцион ведущего","Второй: <q>мне нужен твой час по теме … Сколько стоит?</q> Ведущий называет цену первым. Дальше второй идёт по лесенке из бланка 11: <q>а за 5 тысяч? за 10? за 25?</q>. На каждой ступени ведущий отвечает одним словом: ок, жмёт, стыдно, смешно. На неприятной ступени говорит «стоп», второй записывает стоп-цену."],
+["","Три минуты на ступень выше","Второй каждые 30 секунд повторяет: <q>беру твой час за …</q>, ступень выше стопа. Ведущий отвечает: <q>да, мой час стоит …</q>. Таймер на 3 минуты."],
+["24–36","Аукцион второго","Меняетесь ролями."],
+["36–42","Вторая тема","У кого две роли, например бизнес и коучинг, быстро проходит лесенку по второй теме. Сравните стоп-цены."],
+["42–52","Разогрев к упражнению 9","Каждый вслух: <q>разговор, который я откладываю: … Сейчас безопасно … в месяц. Хочу …</q>. Второй пишет в чат с меткой #разогрев."]]},
+{d:D(2027,1,27),t:"Сложный разговор",ex:"9",bl:["b9","b15","bw"],
+need:"Бланк 9 с 3 фразами. Цифра из калькулятора.",
+lead:"Репетиция настоящего разговора о деньгах: друг играет начальника или клиента.",
+home:"Бланк 15: 10 минут записать три уровня дохода на три листа, крупно.",
+sci:"Хершфилд, 2011: работающие люди, увидевшие своё состаренное фото, откладывали 6,17% зарплаты против 4,41%. Допишите фразу «что я-через-5-лет сделаю на эти деньги».",
+act:"провести разговор или назначить его на конкретную дату",
+steps:[
+["12–18","Цифра за 5 лет","Каждый, если хочет, называет сумму из калькулятора и фразу <q>я-через-5-лет сделаю на эти деньги…</q>."],
+["18–30","Репетиция ведущего","Второй играет собеседника. Раунд 1, мягкий: просто слушает. Раунд 2, жёсткий: <q>бюджета нет</q>, <q>а почему так дорого?</q>, <q>давай вернёмся позже</q>. Ведущий начинает своими 3 фразами и называет цифру первым. После раунда второй говорит одно, что сработало, и одно, что можно усилить."],
+["30–42","Репетиция второго","Меняетесь ролями."],
+["42–52","Разогрев к упражнению 15","Каждый вслух называет три уровня дохода: легко, волнительно, не выдержу. И откуда в каждом деньги. Второй пишет в чат."]]},
+{d:D(2027,2,3),t:"Ёмкость",ex:"15",bl:["b15","b17","bw"],
+need:"Три листа с уровнями дохода. Камера, чтобы друг видел вас в полный рост. Место на полу. Таймер.",
+lead:"Стоим на листах с суммами и тренируем выдержку. Друг держит время и записывает тревогу до и после.",
+home:"Бланк 17: 10 минут.",
+sci:"Похоже на постепенную экспозицию в терапии тревоги: подходить к страшному маленькими шагами. Это аналогия, исследований самого упражнения нет.",
+act:"каждый день 2 минуты стоять на третьем листе и записывать тревогу",
+steps:[
+["12–30","Листы ведущего","Перед началом ведущий называет тревогу от 0 до 10. Лист 1: 2 минуты. Лист 2: 2 минуты. Лист 3: 3 минуты. Раз в минуту второй спрашивает: <q>что сейчас в теле? что приходит?</q>. После каждого листа тревога снова от 0 до 10. Второй записывает таблицу из бланка 15."],
+["30–48","Листы второго","Меняетесь ролями."],
+["48–52","Разогрев к упражнению 17","Каждый вслух называет 5 человек, с кем больше всего общается, и одного, у кого хочется взять щепотку. Имена можно не называть. Второй пишет в чат."]]},
+{d:D(2027,2,10),t:"Окружение",ex:"17, 18",bl:["b17","b18","b19","bw"],
+need:"Бланк 17. Дневник тревоги с прошлой недели.",
+lead:"Смотрим, кто задаёт нашу «норму», и играем в чужие туфли.",
+home:"Бланк 19: 20 минут, 5 листов по 5–7 пунктов, по 4 минуты на лист.",
+sci:"«Ты среднее от 5 друзей» это цитата Джима Рона, не исследование (по памяти). Работы о социальном заражении спорные: друзья похожи с самого начала.",
+act:"задать 2 людям, которые зарабатывают больше, один вопрос: как ты назначаешь цену или как просил повышение",
+steps:[
+["12–24","Моя пятёрка","Каждый рассказывает свою пятёрку и их среднее: выше, ниже или как у меня. Друг спрашивает: <q>кого бы ты добавил и под каким поводом с ним встретишься?</q>"],
+["24–38","Чужие туфли","Ведущий молча выбирает человека, которого знают оба. Можно автора курса. 3 минуты говорит от его лица на тему <q>как я назначаю цену и как отношусь к деньгам</q>. Второй угадывает. Потом ведущий говорит: <q>беру себе щепотку …</q>. Меняетесь, если успеваете, второй раунд."],
+["38–52","Пинг-понг к упражнению 19","По очереди накидываете вслух по 3 пункта на каждый из 5 листов: установки, суперсилы, опоры, благодарности, мечты. Второй пишет всё в чат."]]},
+{d:D(2027,2,17),t:"Лестница и финал",ex:"19",bl:["b19","b1","bk"],
+need:"5 листов упражнения 19. Список упражнения 1 со 2 декабря. Место, чтобы встать и сделать 5 шагов.",
+lead:"Читаем свои листы вслух, шагая вперёд, и сравниваем себя со 2 декабря.",
+home:"Решаете вместе.",
+sci:"Вуд и коллеги, 2009: людям с низкой самооценкой фраза «я замечательный» ухудшала настроение. Поэтому суперсилы с фактами. Эттинген: мечта без препятствия снижает усилие.",
+act:"своё, по итогам",
+steps:[
+["12–30","Лестница","Ведущий встаёт, читает лист 1 вслух, делает шаг вперёд, читает лист 2 и так до пятого. Второй молча слушает, в конце называет одну фразу, которая запомнилась. Меняетесь."],
+["30–40","Повтор Клонца","5 минут пинг-понга «деньги — это…», по 15 ответов. Разметка И, П, С, Б. Сравните со списком 2 декабря: какая буква выросла, какая ушла, сколько стало тяжёлых слов."],
+["40–48","Итоги","Оценка 1–10 сейчас и 2 декабря. Сколько из 9 действий сделано, по меткам #действие в чате. Самое полезное упражнение и то, что не зашло."],
+["48–58","Что дальше","Варианты: раз в месяц батл «10 идей», повтор упражнения 15 с новыми цифрами, следующий курс. Решаете и пишете в чат."]]}
+];
+for(const c of calls){if(c.brk)continue;c.full=c.t==="Старт"?[...c.steps,...END(c.act)]:c.steps.some(s=>s[0]==="57–60")?[...STD(c.sci),...c.steps]:[...STD(c.sci),...c.steps,...END(c.act)];}
+const W=["Желание:","","Лучший результат:","","Главное препятствие внутри меня:","","План: если ____, то я ____.","Когда и где:"];
+const n30=k=>Array.from({length:k},(_,i)=>(i+1)+".").join("\n");
+const blanks=[
+{id:"b1",n:"1",t:"Деньги — это…",when:"на звонке 2 декабря, повтор 17 февраля",min:"10 мин",txt:"Дата:\nДеньги — это…\n"+n30(30)+"\n\nТяжёлых слов: __ из __\nМоя ведущая буква: И П С Б\nДруг угадал: да / нет"},
+{id:"b2",n:"2",t:"Письмо от денег",when:"каникулы",min:"15 мин",txt:"Мои 3 вопроса деньгам (из чата):\n1.\n2.\n3.\n\nКак выглядят мои деньги, на каком расстоянии стоят:\n\nПисьмо, от руки, 15 минут без остановки:\n«Дорогой(ая) ___, это твои деньги…»\n\nСовет, который я беру:\nСпасибо за разговор."},
+{id:"b3",n:"3",t:"Деньги в моей жизни",when:"к 9 декабря",min:"10 мин",txt:"Вехи, только доходы (3 из чата плюс новые):\nГод | что случилось | был рост? во сколько раз?\n1.\n2.\n3.\n4.\n5.\n6.\n7.\n\n10 «я могу» или «я умею»:\n"+n30(10)},
+{id:"b4",n:"4",t:"Деньги в моей семье",when:"каникулы",min:"10 мин после разговора",txt:"Вопросы родным (дописать из чата):\n1. Кто в семье как зарабатывал?\n2. Кто начинал с нуля или менял профессию?\n3. Кто работал на себя?\n4. Какой самый смелый денежный шаг был в семье?\n5.\n\nКто | как обеспечивал себя\nМама:\nПапа:\nБабушки и дедушки:\nДругие:\n\nУ меня есть доступ к…\n1.\n2.\n3.\n4.\n5.\n\nЧасть 2 со стулом, только одному и по желанию: сделано / не сейчас"},
+{id:"b5",n:"5",t:"Зачем мне деньги",when:"к 9 декабря",min:"10 мин",txt:"30 «хочу», конкретно (5 из чата плюс 25):\n"+n30(30)+"\n\nОбщие темы: 1.      2.      3.\nСамое неожиданное «хочу»:\nПокупают время: номера ___"},
+{id:"b8",n:"8",t:"10 денежных идей",when:"на звонке 16 декабря",min:"4 мин на список",txt:"Темы (выбрать 4 на батл, остальные по желанию):\n1. 10 способов заработать 1000 $ за праздники\n2. 10 моих навыков, которые я могу продать\n3. 10 способов найти первого клиента на новую идею\n4. 10 тем консультаций, которые я могу продать\n5. 10 способов найти новую работу в найме\n6. 10 способов рассказать о себе 1000 людям за неделю\n7. 10 аргументов, почему мне должны повысить зарплату или цену\n8. 10 историй про меня как профессионала\n9. 10 услуг или продуктов, которые я могу предложить\n10. 10 профессий, которым я могу научиться до конца 2027\n\nСписок: ___\n"+n30(10)+"\n\nИдея, которую проверю до 31 декабря:"},
+{id:"b9",n:"9",t:"Цена отложенного разговора",when:"к 27 января",min:"15 мин",txt:"Разговор, который я откладываю:\nСейчас безопасно: ___ ₽ в месяц\nХочу: ___ ₽ в месяц\nЗа 5 лет из калькулятора: ___ ₽\nЧто я-через-5-лет сделаю на эти деньги:\n\nПервые 3 фразы разговора:\n1.\n2.\n3.\nЦифра, которую назову первым:\nДата разговора:"},
+{id:"b11",n:"11",t:"Сколько стоит мой час",when:"на звонке 20 января",min:"12 мин",txt:"Тема часа:\nЦена | одно слово ощущения\n5 000\n7 000\n10 000\n15 000\n25 000\n40 000\n60 000\n100 000\n150 000\n250 000\n500 000\nСтоп-цена:\nНа ступень выше (тренирую 3 минуты в день):\nДни: пн  вт  ср  чт  пт  сб  вс"},
+{id:"b13",n:"13",t:"Выбираем себе идентичности",when:"на звонке 13 января",min:"10 мин",txt:"Эпизод | что сильного во мне появилось\n1.\n2.\n3.\n4.\n5.\n\nФразы, которые предложил друг:\n\nМои 1–2 фразы-талисмана:\n«Я …»"},
+{id:"b14",n:"14",t:"Это есть во мне",when:"каникулы, фоном",min:"1 мин в день",txt:"Дата | что увидел | «значит, и для меня это возможно»\n\n\n\n\nВ чат с меткой #вижу, минимум раз в неделю."},
+{id:"b16",n:"16",t:"Барометр изобилия",when:"со 2 декабря по 13 января, фоном",min:"1 мин на находку",txt:"Что | дешевле всего | дороже всего | во сколько раз\n\n\n\nГде проснулся голос «глупо столько платить»:\n\nПравила игры: находка = что, две цены, во сколько раз. В чат с меткой #барометр. 13 января побеждает самый большой разброс."},
+{id:"b15",n:"15",t:"Расширяем внутреннюю ёмкость",when:"к 3 февраля",min:"10 мин",txt:"Лист 1, легко. Сумма: ___ Источники:\nЛист 2, волнительно. Сумма: ___ Источники:\nЛист 3, не выдержу. Сумма: ___ Источники:\n\nГде верю в себя, а где нет:\n\nТревога 0–10\nЛист | до | после\n1 |   |\n2 |   |\n3 |   |\n\nДневник недели, лист 3:\nпн __ вт __ ср __ чт __ пт __ сб __ вс __"},
+{id:"b17",n:"17",t:"Двигаем среднюю норму",when:"к 10 февраля",min:"10 мин",txt:"Мои 5 | выше или ниже меня по деньгам | чему у него научиться\n1.\n2.\n3.\n4.\n5.\nМоё среднее: выше / ниже / как я\nС кем сблизиться за месяц:\nПовод встретиться:\nВопрос, который задам:"},
+{id:"b18",n:"18",t:"Чужие туфли",when:"на звонке 10 февраля",min:"3 мин",txt:"Чьи туфли примерил:\nЧто заметил, пока был им:\nКак он говорит о цене:\nБеру себе щепотку:"},
+{id:"b19",n:"19",t:"Лестница поддержки",when:"к 17 февраля",min:"20 мин, 4 мин на лист",txt:"Лист 1. Денежные установки, без «не»\n1.\n2.\n3.\n4.\n5.\n\nЛист 2. Суперсилы, к каждой факт\n1. Я умею ___ (факт: ___)\n2.\n3.\n4.\n5.\n\nЛист 3. Мои опоры\n1.\n2.\n3.\n4.\n5.\n\nЛист 4. Благодарности\n1.\n2.\n3.\n4.\n5.\n\nЛист 5. Мечта через WOOP\nЖелание:\nЛучший результат:\nПрепятствие внутри меня:\nПлан: если ___, то я ___."},
+{id:"bw",n:"WOOP",t:"Действие недели",when:"конец каждого звонка",min:"5 мин",txt:W.join("\n")},
+{id:"bk",n:"Клонц",t:"Разметка списка",when:"2 декабря и 17 февраля",min:"3 мин",txt:"Рядом с каждым словом из списка «деньги — это…» поставьте букву:\n\nИ, избегание. «Деньги тревожат, о них лучше не думать».\n   Слова: страх, долг, грязь, жадность, проблемы.\nП, поклонение. «Будет больше денег, и всё наладится».\n   Слова: свобода, счастье, спасение, решение всего.\nС, статус. «Деньги показывают, чего я стою».\n   Слова: успех, уважение, признание, статус.\nБ, бдительность. «Деньги надо беречь и копить».\n   Слова: подушка, запас, экономия, безопасность.\n\nНи на что не похоже (работа, еда)? Без буквы.\n\nПосчитать:  И __  П __  С __  Б __  без буквы __\nБольше всего, это моя ведущая буква: __\nДруг угадал: да / нет\n\nХороших и плохих букв нет. Цель заметить, а не исправить."},
+];
+const srcs=[
+["Четыре денежных сценария","2 дек, 17 фев","h","Klontz et al., 2011, Journal of Financial Therapy","https://core.ac.uk/download/267186435.pdf"],
+["Мечта без препятствия снижает усилие, WOOP","каждое действие","h","Oettingen, Gollwitzer, 2019","https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/oettingen-gollwitzer-2019-from-feeling-good-to-doing-good.pdf"],
+["То же, эксперименты про энергию","каждое действие","h","Kappes, Oettingen, 2011","https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/kappes-oettingen-2011.pdf"],
+["Деньги и счастье без потолка для большинства","9 дек","m","Killingsworth, Kahneman, Mellers, 2023, PNAS","https://ui.adsabs.harvard.edu/abs/2023PNAS..12008661K"],
+["Покупка времени делает счастливее","9 дек","m","Whillans et al., 2017, PNAS","https://pmc.ncbi.nlm.nih.gov/articles/PMC5559044"],
+["Дефицит съедает внимание","16 дек","m","Mani et al., 2013, Science","https://princeton.edu/news/2013/08/29/poor-concentration-poverty-reduces-brainpower-needed-navigating-other-areas-life"],
+["Экспрессивное письмо, маленький эффект","13 янв","m","Frattaroli, 2006, Psychological Bulletin","https://Www.Gwern.net/doc/psychology/2006-frattaroli.pdf"],
+["Первое предложение как якорь","20 янв","h","Galinsky, Mussweiler, 2001","https://www.kellogg.northwestern.edu/faculty/research/detail/2001/first-offers-as-anchors-the-role-of-perspective-taking"],
+["Цена меняет ожидание качества","20 янв","m","Shiv, Carmon, Ariely, 2005","https://scholars.duke.edu/publication/861346"],
+["Образ будущего себя помогает откладывать","27 янв","m","Hershfield et al., 2011","https://pmc.ncbi.nlm.nih.gov/articles/PMC3949005"],
+["Социальное заражение и его критика","10 фев","l","Shalizi, Thomas, 2011","https://ar5iv.arxiv.org/html/1009.3243"],
+["Позитивные самоутверждения могут навредить","17 фев","m","Wood, Perunovic, Lee, 2009","https://pubmed.ncbi.nlm.nih.gov/19493324/"],
+["Мысли о деньгах сами меняют поведение","почему важны действия","l","Lodder et al., 2019, мета-анализ","https://Www.Gwern.net/doc/statistics/bias/2019-lodder.pdf"]
+];
+const L={h:"высокая",m:"средняя",l:"низкая"};
+const mon=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const ms=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const fmt=d=>d.getDate()+" "+ms[d.getMonth()];
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const same=(a,b)=>a.getTime()===b.getTime();
+const state=c=>same(c.d,today)?"today":c.d<today?"done":"next";
+const PL="PLZ1Dn4Z-OuqwlBOMZVGMZYuequPgoqUKg";
+const vids=[
+["LCFm2NYaJ-8","Введение. Урок 1","Введение","Старт"],
+["UgSQ1R9gTvs","Введение. Прямой эфир","Введение","Старт"],
+["Cro4OgwNj8Q","Block1. Установки. Урок 1","Установки, упр. 1–5","Старт"],
+["AJK5NufONio","Block1. Установки. Урок 2","Установки, упр. 1–5","Опора и желания"],
+["dwILr9VcJzI","Block1. Прямой эфир 1","Установки, упр. 1–5","Каникулы"],
+["88eEGCfIrLY","Block1. Прямой эфир 2","Установки, упр. 1–5","Каникулы"],
+["2fOhwXcMOR4","Block2. Навыки. Урок 2","Навыки","Каникулы"],
+["M5zahZSOBjA","Block2. Прямой эфир","Навыки","Каникулы"],
+["NZRXQ1yBppg","Block3. Переговоры. Урок 3","Переговоры, упр. 8–9","Батл идей"],
+["UerHZAjvJF4","Block3. Прямой эфир","Переговоры, упр. 8–9","Сложный разговор"],
+["vvVao-yYuoM","Block4. Сторонние продажи","Сторонние продажи, упр. 11","Цена моего часа"],
+["rbMoEpILBk8","Block4. Прямой эфир","Сторонние продажи, упр. 11","Цена моего часа"],
+["nnG8YX7dnCc","Block5. Видео лекция. Индивидуальные продажи","Индивидуальные продажи","Каникулы"],
+["G73LPBkoxWg","Block5. Прямой эфир 1 (19 мая)","Индивидуальные продажи","Каникулы"],
+["yae8wAjjICY","Block5. Прямой эфир 2 (26 мая)","Индивидуальные продажи","Каникулы"],
+["1Dkr3xg-7G0","Block6. Видео лекция. Расширяющее мышление","Расширяющее мышление, упр. 13–19","Корни и голос денег"],
+["0ZjY1kFu8kQ","Block6. Медитация. Закрепление","Расширяющее мышление, упр. 13–19","Лестница и финал"],
+["M8nX5sdJf7Q","Extra. Прямой эфир (24 июня)","Дополнительно","Ёмкость"],
+["TF2W9z687-U","Extra. Прямой эфир (1 июля)","Дополнительно","Окружение"],
+["1Vv_tfsNXdE","Extra. Прямой эфир (16 июля)","Дополнительно","Лестница и финал"]];
+const vurl=v=>`https://www.youtube.com/watch?v=${v[0]}&list=${PL}&index=${vids.indexOf(v)+1}`;
+const vlist=c=>{const a=vids.filter(v=>v[3]===c.t);return a.length?a.map(v=>`<li><a href="${vurl(v)}" target="_blank" rel="noopener">${v[1]}</a><small>${v[2]}</small></li>`).join(""):"<li>К этому звонку отдельного видео нет.</li>"};
+const stLabel={today:"сегодня",done:"прошёл",next:"впереди"};
+const real=calls.filter(c=>!c.brk);
+const start=real[0].d.getTime(),span=real[real.length-1].d.getTime()-start;
+const pos=d=>((d.getTime()-start)/span*100).toFixed(2)+"%";
+const bmap=Object.fromEntries(blanks.map(b=>[b.id,b]));
+const chip=id=>{const b=bmap[id];return `<a class="chip" href="#${b.id}">${b.n==="WOOP"||b.n==="Клонц"?b.n:"Упр. "+b.n}</a>`};
+const stepHtml=(s,open)=>{const m=MORE[s[1]];return `<li><span class="t">${s[0]}</span><div><h4>${s[1]}</h4><p>${s[2]}</p>${m?`<details class="how"${open?" open":""}><summary>Как это делать, с примером</summary><div class="howb">${m}</div></details>`:""}</div></li>`};
+let k=0;
+document.getElementById("track").innerHTML=calls.map(c=>{
+ if(c.brk)return `<div class="gap" style="left:${pos(c.d)};width:calc(${pos(c.e)} - ${pos(c.d)})"><span>каникулы</span></div>`;
+ k++;const s=state(c);
+ return `<a class="dot ${s}" href="#w${k}" style="left:${pos(c.d)}" aria-label="${fmt(c.d)}, ${c.t}"><b>${fmt(c.d)}</b><i>${c.t}</i></a>`;
+}).join("");
+const nx=real.find(c=>c.d>=today)||real[real.length-1];
+const nxi=real.indexOf(nx)+1;
+const isToday=same(nx.d,today);
+document.getElementById("nx-title").textContent=(isToday?"Сегодня, ":"Ближайший звонок, ")+nx.d.getDate()+" "+mon[nx.d.getMonth()]+": "+nx.t;
+document.getElementById("nx-lead").textContent="Звонок "+nxi+" из 9, упражнения "+nx.ex+". "+nx.lead+" Домашка после: "+nx.home;
+document.getElementById("nx-steps").innerHTML=nx.full.map(s=>stepHtml(s,true)).join("");
+document.getElementById("nx-need").textContent=nx.need;
+document.getElementById("nx-blanks").innerHTML=nx.bl.map(chip).join("");
+document.getElementById("nx-vids").innerHTML=vlist(nx);
+k=0;
+document.getElementById("wk").innerHTML=calls.map(c=>{
+ if(c.brk)return `<article class="wk brk"><div class="when">${fmt(c.d)} – ${fmt(c.e)}<small>каникулы</small><span class="ex">упр. ${c.ex}</span></div><div><h3>${c.t}</h3><dl><dt>Задания, до 20 мин</dt><dd>${c.home}</dd><dt>В чате</dt><dd>${c.live}</dd><dt>Бланки</dt><dd><div class="chips">${c.bl.map(chip).join("")}</div></dd><dt>Видео, по желанию</dt><dd><ul class="vl">${vlist(c)}</ul></dd></dl></div></article>`;
+ k++;const s=state(c);
+ return `<article class="wk${c===nx?" now":""}" id="w${k}"><div class="when">${fmt(c.d)}<small>звонок ${k} из 9, среда</small><span class="ex">упр. ${c.ex}</span></div><div><h3>${c.t}<span class="status" data-state="${s}">${stLabel[s]}</span></h3><dl><dt>Суть</dt><dd>${c.lead}</dd><dt>Подготовить</dt><dd>${c.need}</dd><dt>Домашка после, до 20 мин</dt><dd>${c.home}</dd><dt>Бланки</dt><dd><div class="chips">${c.bl.map(chip).join("")}</div></dd><dt>Видео, по желанию</dt><dd><ul class="vl">${vlist(c)}</ul></dd></dl><details${c===nx?" open":""}><summary>Сценарий по минутам</summary><ol class="slots">${c.full.map(s=>stepHtml(s,false)).join("")}</ol></details></div></article>`;
+}).join("");
+document.getElementById("bl").innerHTML=blanks.map(b=>`<div class="blank" id="${b.id}"><div class="label">${b.n==="WOOP"||b.n==="Клонц"?b.n:"Упражнение "+b.n}</div><h3>${b.t}</h3><div class="meta">${b.when}, ${b.min}</div><pre id="p-${b.id}"></pre><button type="button" data-copy="p-${b.id}">Скопировать бланк</button></div>`).join("");
+for(const b of blanks)document.getElementById("p-"+b.id).textContent=b.txt;
+document.getElementById("vids").innerHTML=vids.map((v,i)=>`<tr><td>${i+1}</td><td><a href="${vurl(v)}" target="_blank" rel="noopener">${v[1]}</a></td><td>${v[2]}</td><td>${v[3]}</td></tr>`).join("");
+document.getElementById("src").innerHTML=srcs.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="lvl ${r[2]}">${L[r[2]]}</span></td><td><a href="${r[4]}">${r[3]}</a></td></tr>`).join("");
+for(const b of document.querySelectorAll("[data-copy]")){
+ b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent="Скопировано"}catch(e){b.textContent="Выделите текст вручную"}
+  setTimeout(()=>{b.textContent="Скопировать бланк"},1800);
+ });
+}
+const rub=v=>Math.round(v).toLocaleString("ru-RU")+" ₽";
+const ids=["c1","c2","c3","c4"];
+try{const sv=JSON.parse(localStorage.getItem("sd-calc")||"null");if(sv)ids.forEach((id,i)=>{if(sv[i]!=null)document.getElementById(id).value=sv[i]})}catch(e){}
+const calc=()=>{
+ const [a,b,r,y]=ids.map(id=>parseFloat(document.getElementById(id).value)||0);
+ const m=Math.max(0,b-a),yr=m*12,yrs=Math.max(1,Math.round(y)),p=r/100;
+ const fv=p>0?yr*((1+p)**yrs-1)/p:yr*yrs;
+ document.getElementById("r0").textContent=rub(fv);
+ document.getElementById("r1").textContent=rub(m);
+ document.getElementById("r2").textContent=rub(yr);
+ document.getElementById("r3").textContent=rub(yr*yrs);
+ document.getElementById("r4").textContent=rub(fv-yr*yrs);
+ try{localStorage.setItem("sd-calc",JSON.stringify(ids.map(id=>document.getElementById(id).value)))}catch(e){}
+};
+ids.forEach(id=>document.getElementById(id).addEventListener("input",calc));
+calc();
+}
+</script>
+</body>
+</html>
